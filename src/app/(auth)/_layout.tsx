@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 
 import { colors } from '@/theme';
 
-export default function OnboardingLayout() {
+export default function AuthLayout() {
   return (
     <Stack
       screenOptions={{
@@ -13,8 +13,8 @@ export default function OnboardingLayout() {
         contentStyle: { backgroundColor: colors.background },
       }}
     >
-      <Stack.Screen name="welcome" options={{ headerShown: false }} />
-      <Stack.Screen name="signup" options={{ title: '가입 순서' }} />
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="login" options={{ title: '' }} />
     </Stack>
   );
 }
