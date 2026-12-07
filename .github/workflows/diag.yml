@@ -16,5 +16,5 @@ jobs:
             curl -sS -D h.txt -o body.txt -H 'expo-platform: android' -H 'expo-runtime-version: exposdk:58.0.0' -H 'expo-protocol-version: 1' -H 'accept: multipart/mixed,application/expo+json,application/json' "$URL" || true
             head -15 h.txt; echo; head -c 2500 body.txt; echo
             A=$(grep -o '"launchAsset":{[^}]*"url":"[^"]*"' body.txt | grep -o 'https://[^"]*' | head -1)
-            if [ -n "$A" ]; then echo "launch asset: $A"; curl -sS -o /dev/null -w 'asset http %{http_code} size %{size_download}\n' "$A"; fi
+            if [ -n "$A" ]; then echo "launch asset: $A"; curl -sS -D ah.txt -o a.txt -w 'asset http %{http_code} size %{size_download}\n' "$A"; cat ah.txt; head -c 1800 a.txt; echo; curl -sS -o /dev/null -w 'asset(android ua) http %{http_code}\n' -H 'expo-platform: android' -H 'user-agent: okhttp/4.12.0' "$A"; fi
           done
