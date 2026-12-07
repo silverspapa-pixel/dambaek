@@ -18,6 +18,7 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,
+        flowType: 'pkce', // 소셜 로그인 후 앱으로 돌아올 때 쓰는 안전한 방식
       },
     })
   : null;

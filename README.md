@@ -50,16 +50,25 @@ npm start            # 개발 서버 시작
 > ⚠️ `service_role` / `secret` 키는 앱에 절대 넣지 마세요. 그 키는 모든 데이터를 마음대로 바꿀 수 있습니다.
 > `.env` 파일은 git에 올라가지 않도록 막아 두었습니다.
 
+## 소셜 로그인 켜기 (출시 전 한 번)
+
+Supabase 대시보드 > **Authentication > Sign In / Providers** 에서 Kakao, Apple, Google 을 각각 켜고,
+각 회사 개발자 콘솔에서 받은 값(Client ID, Secret)을 넣습니다. 이메일·친구목록 권한은 요청하지 않습니다.
+**Authentication > URL Configuration > Redirect URLs** 에 `dambaek://auth/callback` 과
+개발용 Expo Go 주소(`exp://` 로 시작, 앱 실행 시 확인)를 추가합니다.
+
+키가 없을 때는 시작 화면의 **체험 모드**로 가입 화면을 둘러볼 수 있습니다(저장 안 됨).
+
 ## 폴더 구조
 
 ```
 src/
   app/                 화면 (파일 하나 = 화면 하나)
-    _layout.tsx        앱 전체 틀
-    index.tsx          첫 진입: 지금은 시작 화면으로 보냄
-    (onboarding)/      가입 흐름
-      welcome.tsx      시작 화면 (헌장 한 문장)
-      signup.tsx       가입 8단계 목록 (하나씩 실제 화면으로 바꿀 예정)
+    _layout.tsx        앱 전체 틀 + 로그인 상태에 따라 갈 수 있는 화면 정하기
+    (auth)/            로그인 전
+      index.tsx        시작 화면 (헌장 한 문장, 체험 모드)
+      login.tsx        카카오·애플·구글 로그인
+    (signup)/          로그인 후 가입 단계 (약관 → 닉네임 → 소개·MBTI → 관심사 → 권역 → 서약)
     (tabs)/            아래 탭 4개
       index.tsx        오늘: '오늘 시간 돼요', 오늘의 질문, 오늘의 추천
       chats.tsx        대화
@@ -68,6 +77,7 @@ src/
   components/          여러 화면에서 같이 쓰는 부품 (글자, 버튼, 카드, 화면 틀)
   theme/               담백 색·여백·글자 크기
   constants/           권역 8곳, 시간대, 헌장 문구
+  features/            기능별 코드 (auth 로그인, profile 프로필, signup 가입 입력값)
   lib/                 Supabase 연결, 환경변수
 supabase/
   migrations/          DB 표를 만드는 SQL (아직 비어 있음)

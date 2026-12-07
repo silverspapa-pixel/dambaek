@@ -1,13 +1,28 @@
-import { AppText, Card, Screen } from '@/components';
+import { AppText, Button, Card, Screen } from '@/components';
+import { REGIONS } from '@/constants/regions';
+import { useAuth } from '@/features/auth';
 import { isSupabaseConfigured } from '@/lib/env';
 
 export default function Me() {
+  const { profile, isDemo, signOut } = useAuth();
+  const region = REGIONS.find((r) => r.id === profile?.region_id)?.name;
+
   return (
     <Screen>
       <Card>
-        <AppText variant="heading">내 프로필</AppText>
-        <AppText tone="secondary">사진, 한 줄 소개, 요즘 관심사, MBTI(선택)가 들어갈 자리예요.</AppText>
+        <AppText variant="heading">{profile?.nickname ?? (isDemo ? '체험 중' : '내 프로필')}</AppText>
+        {profile?.bio ? <AppText tone="secondary">{profile.bio}</AppText> : null}
+        {profile ? (
+          <AppText variant="caption" tone="muted">
+            {[region, profile.mbti, ...profile.interests].filter(Boolean).join(' · ')}
+          </AppText>
+        ) : (
+          <AppText variant="caption" tone="muted">
+            체험 모드에서는 입력한 내용이 저장되지 않아요.
+          </AppText>
+        )}
       </Card>
+      <Button label={isDemo ? '체험 끝내기' : '로그아웃'} variant="outline" onPress={signOut} />
       <Card>
         <AppText variant="caption" tone="muted">
           개발 정보

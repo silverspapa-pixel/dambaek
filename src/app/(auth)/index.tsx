@@ -3,10 +3,12 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Screen } from '@/components';
 import { CHARTER_HEADLINE } from '@/constants/charter';
+import { useAuth } from '@/features/auth';
 import { spacing } from '@/theme';
 
-/** 가입 1단계: 시작 화면. 헌장 한 문장을 먼저 보여 줍니다. */
+/** 시작 화면. 헌장 한 문장을 먼저 보여 줍니다. */
 export default function Welcome() {
+  const { startDemo } = useAuth();
   return (
     <Screen scroll={false} edges={['top', 'bottom']}>
       <View style={styles.hero}>
@@ -19,8 +21,8 @@ export default function Welcome() {
         <AppText variant="caption" tone="muted" style={styles.center}>
           {CHARTER_HEADLINE}
         </AppText>
-        <Button label="시작하기" onPress={() => router.push('/signup')} />
-        <Button label="둘러보기" variant="outline" onPress={() => router.replace('/(tabs)')} />
+        <Button label="시작하기" onPress={() => router.push('/login')} />
+        <Button label="체험 모드로 둘러보기" variant="outline" onPress={startDemo} />
       </View>
     </Screen>
   );
