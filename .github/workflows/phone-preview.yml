@@ -1,0 +1,62 @@
+# 휴대폰 미리보기: main 에 코드가 들어가면 Expo Go 앱에서 열 수 있는 새 버전을 올립니다.
+# 필요한 것: 저장소 Settings > Secrets and variables > Actions 에 EXPO_TOKEN 등록
+name: 휴대폰 미리보기 (Expo Go)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: phone-preview
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v6
+
+      - name: Node 준비
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: EAS 준비
+        uses: expo/expo-github-action@v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 부품 설치
+        run: npm ci
+
+      - name: Expo 프로젝트 연결
+        run: |
+          eas init --non-interactive --force
+          PROJECT_ID=$(npx expo config --json --type public | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).extra?.eas?.projectId||''))")
+          node scripts/set-updates-url.js "$PROJECT_ID"
+
+      - name: 새 버전 올리기
+        id: preview
+        uses: expo/expo-github-action/preview@v9
+        with:
+          command: eas update --branch main --message "main ${{ github.sha }}" --non-interactive
+          comment: false
+          qr-target: expo-go
+
+      - name: QR 코드 보여 주기
+        run: |
+          {
+            echo "## 📱 담백 휴대폰 미리보기"
+            echo
+            echo "휴대폰에 **Expo Go** 앱을 설치한 뒤, 아래 QR 코드를 찍으세요."
+            echo "(아이폰은 기본 카메라, 안드로이드는 Expo Go 안의 'Scan QR code')"
+            echo
+            echo "![QR](${{ steps.preview.outputs.qr }})"
+            echo
+            echo "- 업데이트 페이지: ${{ steps.preview.outputs.link }}"
+            echo "- EAS 프로젝트 ID: ${{ steps.preview.outputs.projectId }}"
+          } >> "$GITHUB_STEP_SUMMARY"
