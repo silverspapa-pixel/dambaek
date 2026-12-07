@@ -30,6 +30,9 @@
     "scheme": "dambaek",
     "experiments": {
       "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }

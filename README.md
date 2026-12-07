@@ -32,6 +32,16 @@ npm start            # 개발 서버 시작
 
 키를 넣지 않아도 화면은 다 열립니다. '내 정보' 탭 아래에서 서버 연결 상태를 볼 수 있어요.
 
+## 휴대폰에서 보기 (Expo Go, 컴퓨터 설치 없이)
+
+main 에 코드가 들어가면 GitHub이 알아서 새 버전을 올립니다(`.github/workflows/phone-preview.yml`).
+
+1. 휴대폰에 **Expo Go** 앱 설치 (앱스토어·플레이스토어)
+2. GitHub 저장소 > **Actions** > **휴대폰 미리보기** > 가장 최근 실행을 누르면 QR 코드가 보임
+3. 아이폰은 기본 카메라로, 안드로이드는 Expo Go 안의 **Scan QR code** 로 찍기
+
+처음 한 번은 Expo 토큰을 저장소 비밀값(`EXPO_TOKEN`)으로 등록해야 합니다.
+
 ## Supabase 연결
 
 1. https://supabase.com 에서 가입하고 **New project** 를 만듭니다.
