@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-import { getMyProfile, type Profile } from '@/features/profile';
+import { getMyProfile, type Profile, type ProfileEditable } from '@/features/profile';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -20,7 +20,9 @@ type AuthContextValue = {
   /** 체험 모드: 서버 없이 화면만 둘러보기 (저장 안 됨) */
   isDemo: boolean;
   startDemo: () => void;
-  finishDemoOnboarding: (nickname: string) => void;
+  /** 체험 모드에서 가입 단계에 입력한 값 (저장 안 됨) */
+  demoProfile: ProfileEditable | null;
+  finishDemoOnboarding: (profile: ProfileEditable) => void;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
 };
@@ -31,7 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(Boolean(supabase));
-  const [demo, setDemo] = useState<null | { nickname: string | null }>(null);
+  const [demo, setDemo] = useState<null | { profile: ProfileEditable | null }>(null);
 
   const loadProfile = useCallback(async (s: Session | null) => {
     if (!s) {
@@ -72,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthContextValue>(() => {
     let status: AuthStatus;
     if (demo) {
-      status = demo.nickname ? 'ready' : 'needsOnboarding';
+      status = demo.profile ? 'ready' : 'needsOnboarding';
     } else if (loading) {
       status = 'loading';
     } else if (!session) {
@@ -86,8 +88,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       profile,
       isDemo: Boolean(demo),
-      startDemo: () => setDemo({ nickname: null }),
-      finishDemoOnboarding: (nickname) => setDemo({ nickname }),
+      demoProfile: demo?.profile ?? null,
+      startDemo: () => setDemo({ profile: null }),
+      finishDemoOnboarding: (p) => setDemo({ profile: p }),
       refreshProfile: () => loadProfile(session),
       signOut: async () => {
         if (demo) {

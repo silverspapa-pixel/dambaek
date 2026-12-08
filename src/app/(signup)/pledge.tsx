@@ -15,7 +15,8 @@ export default function Pledge() {
 
   async function onFinish() {
     if (isDemo) {
-      finishDemoOnboarding(draft.nickname ?? '체험');
+      const { agreedTerms: _a, ...demoProfile } = draft;
+      finishDemoOnboarding(demoProfile);
       return;
     }
     setBusy(true);
