@@ -17,17 +17,18 @@ export function useToday() {
 
   const interests = (isDemo ? demoProfile?.interests : profile?.interests) ?? [];
   const homeRegion = (isDemo ? demoProfile?.region_id : profile?.region_id) ?? null;
+  const wants = (isDemo ? demoProfile?.interested_in : profile?.interested_in) ?? 'any';
 
   const refresh = useCallback(
     async (nextPlan: TodayPlan | null) => {
       if (isDemo || !userId) {
-        setPeople(demoRecommendations(interests, homeRegion, nextPlan));
+        setPeople(demoRecommendations(interests, homeRegion, nextPlan, wants));
         return;
       }
       setPeople(await getTodayRecommendations());
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isDemo, userId, interests.join(','), homeRegion],
+    [isDemo, userId, interests.join(','), homeRegion, wants],
   );
 
   useEffect(() => {

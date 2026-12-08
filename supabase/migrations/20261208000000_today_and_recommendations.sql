@@ -2,6 +2,27 @@
 -- Supabase 대시보드 > SQL Editor 에 통째로 붙여 넣고 Run.
 -- 앞 파일(20261207000000_profiles.sql)을 먼저 적용해야 합니다.
 
+-- ---------------------------------------------------------------
+-- 0. 만나고 싶은 사람 (가입 때 선택, 2026-12-08 결정)
+--    본인 성별은 본인인증 결과(gender)만 씀. 서로 조건이 맞을 때만 추천.
+-- ---------------------------------------------------------------
+alter table public.profiles
+  add column interested_in text check (interested_in in ('male', 'female', 'any'));
+
+grant update (interested_in) on public.profiles to authenticated;
+
+-- 가입 완료 조건에 '만나고 싶은 사람' 추가
+alter table public.profiles drop constraint onboarding_complete;
+alter table public.profiles add constraint onboarding_complete check (
+  onboarded_at is null or (
+    nickname is not null
+    and region_id is not null
+    and cardinality(interests) >= 1
+    and pledge_single
+    and interested_in is not null
+  )
+);
+
 -- 서울 기준 오늘 날짜
 create function public.seoul_today()
 returns date
@@ -132,6 +153,9 @@ begin
     where p.id <> me.id
       and p.onboarded_at is not null
       and p.status = 'active'
+      -- 서로 만나고 싶은 사람인지 (성별은 본인인증 값. 인증 전이라 비어 있으면 거르지 않음)
+      and (me.interested_in = 'any' or p.gender is null or p.gender = me.interested_in)
+      and (p.interested_in = 'any' or me.gender is null or me.gender = p.interested_in)
       -- 나이: 둘 다 알 때만 ±5세 (본인인증 붙기 전엔 비어 있음)
       and (me.birth_year is null or p.birth_year is null
            or abs(me.birth_year - p.birth_year) <= 5)
