@@ -15,7 +15,8 @@ export default function Pledge() {
 
   async function onFinish() {
     if (isDemo) {
-      finishDemoOnboarding(draft.nickname ?? '체험');
+      const { agreedTerms: _a, ...demoProfile } = draft;
+      finishDemoOnboarding(demoProfile);
       return;
     }
     setBusy(true);
@@ -35,7 +36,7 @@ export default function Pledge() {
 
   return (
     <StepScreen
-      step={6}
+      step={7}
       total={SIGNUP_TOTAL}
       title="마지막으로 약속 하나"
       description="확인하거나 표시하지 않아요. 양심에 맡길게요."

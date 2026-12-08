@@ -18,6 +18,7 @@ export function SignupDraftProvider({ children }: { children: ReactNode }) {
     interests: [],
     region_id: null,
     pledge_single: false,
+    interested_in: null,
   });
   const update = (changes: Partial<Draft>) => setDraft((d) => ({ ...d, ...changes }));
   return <SignupDraftContext.Provider value={{ draft, update }}>{children}</SignupDraftContext.Provider>;
@@ -30,5 +31,5 @@ export function useSignupDraft() {
 }
 
 /** 가입 단계 순서 (본인인증·사진·셀카 인증은 대행사 계약 후 이 사이에 들어갑니다) */
-export const SIGNUP_STEPS = ['terms', 'nickname', 'about', 'interests', 'region', 'pledge'] as const;
+export const SIGNUP_STEPS = ['terms', 'nickname', 'about', 'interests', 'region', 'wants', 'pledge'] as const;
 export const SIGNUP_TOTAL = SIGNUP_STEPS.length;

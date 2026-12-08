@@ -18,6 +18,17 @@
 | 파일 | 내용 |
 | --- | --- |
 | `20261207000000_profiles.sql` | 프로필(닉네임, 한 줄 소개, MBTI, 관심사, 권역, 서약), 프로필 사진, 사진 저장소 |
+| `20261208000000_today_and_recommendations.sql` | '오늘 시간 돼요' 기록(서울 기준 오늘만 유효), 오늘의 추천 함수(최대 10명, 추천 이유), 지난 기록 정리 함수 |
+
+### 자정 정리 예약 (한 번만)
+
+대시보드 > **Integrations > Cron** (또는 Database > Extensions 에서 `pg_cron` 켜기) 후 SQL Editor 에서:
+
+```sql
+select cron.schedule('dambaek-clear-availability', '5 15 * * *', 'select public.clear_expired_availability()');
+```
+
+UTC 15:05 = 서울 00:05. 예약을 안 해도 지난 날짜 기록은 추천에 쓰이지 않습니다(지워지지만 않을 뿐).
 
 보안 규칙: 지금은 **자기 프로필과 자기 사진만** 보고 고칠 수 있습니다.
 본인인증·실물 인증 결과 칸은 앱에서 못 고치고 서버만 바꿉니다.

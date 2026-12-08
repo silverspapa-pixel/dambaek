@@ -5,3 +5,4 @@ export { Chip } from './Chip';
 export { Screen } from './Screen';
 export { StepScreen } from './StepScreen';
 export { TextField } from './TextField';
+export { PersonCard } from './PersonCard';

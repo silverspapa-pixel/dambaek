@@ -16,7 +16,7 @@ export default function Region() {
       title="주로 어디에 있어요?"
       description="회사나 자주 노는 곳 근처면 돼요. 위치(GPS)는 쓰지 않아요."
       nextDisabled={!draft.region_id}
-      onNext={() => router.push('/pledge')}
+      onNext={() => router.push('/wants')}
     >
       <View style={styles.chips}>
         {REGIONS.map((r) => (

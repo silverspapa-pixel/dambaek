@@ -26,6 +26,7 @@ export function canFinishOnboarding(p: ProfileEditable): boolean {
       p.region_id &&
       p.interests &&
       p.interests.length >= L.interestsMin &&
-      p.pledge_single,
+      p.pledge_single &&
+      p.interested_in,
   );
 }
