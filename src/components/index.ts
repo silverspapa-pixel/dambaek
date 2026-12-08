@@ -8,3 +8,4 @@ export { TextField } from './TextField';
 export { PersonCard } from './PersonCard';
 export { LikeButton } from './LikeButton';
 export { MatchBanner } from './MatchBanner';
+export { SafetyLink } from './SafetySheet';

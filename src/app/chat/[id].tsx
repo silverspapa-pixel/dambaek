@@ -1,9 +1,9 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AppText } from '@/components';
+import { AppText, SafetyLink } from '@/components';
 import { looksSuspicious, SCAM_WARNING } from '@/features/chat/scam';
 import { useChat } from '@/features/chat/useChat';
 import { colors, radius, spacing, typography } from '@/theme';
@@ -37,7 +37,18 @@ export default function Chat() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <Stack.Screen options={{ title: name ?? '대화' }} />
+      <Stack.Screen
+        options={{
+          title: name ?? '대화',
+          headerRight: () => (
+            <SafetyLink
+              inHeader
+              person={{ id, nickname: name ?? '상대' }}
+              onDone={() => (router.canGoBack() ? router.back() : router.replace('/chats'))}
+            />
+          ),
+        }}
+      />
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}

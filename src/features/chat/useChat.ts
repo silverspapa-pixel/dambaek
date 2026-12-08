@@ -10,6 +10,11 @@ import type { Message } from './types';
 const demoStore = new Map<string, Message[]>();
 const DEMO_ME = 'demo-me';
 
+/** 체험 모드: 차단하면 대화도 지움 */
+export function clearDemoChat(otherId: string) {
+  demoStore.delete(otherId);
+}
+
 /** 체험 모드: 연결 탭에 보여줄 마지막 메시지 */
 export function demoLastMessage(otherId: string) {
   const list = demoStore.get(otherId);

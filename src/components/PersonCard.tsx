@@ -9,6 +9,7 @@ import { colors, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 import { Card } from './Card';
+import { SafetyLink } from './SafetySheet';
 
 const regionName = (id: string | null) => REGIONS.find((r) => r.id === id)?.name;
 const slotName = (id: string | null) => TIME_SLOTS.find((s) => s.id === id)?.name;
@@ -69,6 +70,7 @@ export function PersonCard({ person, note, showLike = true }: Props) {
         </AppText>
       ) : null}
       {showLike ? <LikeButton person={person} /> : null}
+      <SafetyLink person={person} />
     </Card>
   );
 }

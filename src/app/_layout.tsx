@@ -3,14 +3,20 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/features/auth';
+import { LikesProvider } from '@/features/likes/LikesProvider';
+import { SafetyProvider } from '@/features/safety';
 import { colors } from '@/theme';
 
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <StatusBar style="dark" />
-        <RootStack />
+        <SafetyProvider>
+          <LikesProvider>
+            <StatusBar style="dark" />
+            <RootStack />
+          </LikesProvider>
+        </SafetyProvider>
       </AuthProvider>
     </SafeAreaProvider>
   );
