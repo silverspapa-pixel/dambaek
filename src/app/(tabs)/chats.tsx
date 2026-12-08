@@ -1,14 +1,55 @@
-import { AppText, Card, Screen } from '@/components';
+import { StyleSheet, View } from 'react-native';
 
-export default function Chats() {
+import { AppText, Card, MatchBanner, PersonCard, Screen } from '@/components';
+import { useAuth } from '@/features/auth';
+import { useLikes } from '@/features/likes/LikesProvider';
+import { spacing } from '@/theme';
+
+/** 연결 탭: 매칭된 사람, 나를 좋아한 사람(무료로 다 보임) */
+export default function Connections() {
+  const { likers, matches } = useLikes();
+  const { isDemo } = useAuth();
+
   return (
     <Screen>
-      <Card>
-        <AppText variant="heading">아직 대화가 없어요</AppText>
-        <AppText tone="secondary">
-          서로 좋아요를 누르면 여기서 대화할 수 있어요. 7일 동안 대화가 없으면 조용히 정리돼요.
+      <MatchBanner />
+
+      <View style={styles.head}>
+        <AppText variant="heading">서로 좋아요 ({matches.length})</AppText>
+        <AppText variant="caption" tone="muted">
+          대화는 다음 업데이트에서 열려요. 7일 동안 대화가 없으면 조용히 정리될 예정이에요.
         </AppText>
-      </Card>
+      </View>
+      {matches.length === 0 ? (
+        <Card>
+          <AppText tone="secondary">아직 매칭이 없어요. 오늘의 추천에서 좋아요를 눌러 보세요.</AppText>
+        </Card>
+      ) : (
+        matches.map((m) => <PersonCard key={m.id} person={m} />)
+      )}
+
+      <View style={styles.head}>
+        <AppText variant="heading">나를 좋아한 사람 ({likers.length})</AppText>
+        <AppText variant="caption" tone="muted">
+          담백에서는 누가 나를 좋아했는지 무료로 다 보여요. 좋아요를 돌려주면 바로 매칭돼요.
+        </AppText>
+        {isDemo ? (
+          <AppText variant="caption" tone="muted">
+            체험용 예시예요 (실제 사용자 아님)
+          </AppText>
+        ) : null}
+      </View>
+      {likers.length === 0 ? (
+        <Card>
+          <AppText tone="secondary">아직 없어요.</AppText>
+        </Card>
+      ) : (
+        likers.map((l) => <PersonCard key={l.id} person={l} />)
+      )}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  head: { gap: spacing.xs, marginTop: spacing.sm },
+});

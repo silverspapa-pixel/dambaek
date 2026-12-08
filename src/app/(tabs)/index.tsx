@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Switch, View } from 'react-native';
 
-import { AppText, Card, Chip, PersonCard, Screen } from '@/components';
+import { AppText, Card, Chip, MatchBanner, PersonCard, Screen } from '@/components';
 import { REGIONS, TIME_SLOTS, type RegionId, type TimeSlotId } from '@/constants/regions';
 import { useAuth } from '@/features/auth';
 import { useToday } from '@/features/today/useToday';
@@ -46,6 +46,7 @@ export default function Today() {
 
   return (
     <Screen>
+      <MatchBanner />
       <Card style={on && styles.onCard}>
         <View style={styles.row}>
           <View style={styles.flex}>

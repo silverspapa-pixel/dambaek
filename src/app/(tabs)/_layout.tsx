@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 
+import { LikesProvider } from '@/features/likes/LikesProvider';
 import { colors } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -15,6 +16,7 @@ function tabIcon(name: IconName) {
 
 export default function TabsLayout() {
   return (
+    <LikesProvider>
     <Tabs
       screenOptions={{
         headerStyle: { backgroundColor: colors.background },
@@ -29,7 +31,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={{ title: '오늘', tabBarIcon: tabIcon('cafe-outline') }} />
       <Tabs.Screen
         name="chats"
-        options={{ title: '대화', tabBarIcon: tabIcon('chatbubble-outline') }}
+        options={{ title: '연결', tabBarIcon: tabIcon('heart-outline') }}
       />
       <Tabs.Screen
         name="charter"
@@ -37,5 +39,6 @@ export default function TabsLayout() {
       />
       <Tabs.Screen name="me" options={{ title: '내 정보', tabBarIcon: tabIcon('person-outline') }} />
     </Tabs>
+    </LikesProvider>
   );
 }

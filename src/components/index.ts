@@ -6,3 +6,5 @@ export { Screen } from './Screen';
 export { StepScreen } from './StepScreen';
 export { TextField } from './TextField';
 export { PersonCard } from './PersonCard';
+export { LikeButton } from './LikeButton';
+export { MatchBanner } from './MatchBanner';
