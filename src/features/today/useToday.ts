@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { useAuth } from '@/features/auth';
+import { useSafety } from '@/features/safety';
 
 import { clearMyTodayPlan, getMyTodayPlan, getTodayRecommendations, setMyTodayPlan } from './api';
 import { demoRecommendations } from './demo';
@@ -10,6 +11,7 @@ import type { Recommendation, TodayPlan } from './types';
 export function useToday() {
   const { session, profile, isDemo, demoProfile } = useAuth();
   const userId = session?.user.id ?? null;
+  const { blockedIds } = useSafety();
   const [plan, setPlan] = useState<TodayPlan | null>(null);
   const [people, setPeople] = useState<Recommendation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,5 +71,7 @@ export function useToday() {
     [plan, isDemo, userId, refresh],
   );
 
-  return { plan, people, loading, error, save, isDemo };
+  const visible = people.filter((p) => !blockedIds.has(p.id));
+
+  return { plan, people: visible, loading, error, save, isDemo };
 }
