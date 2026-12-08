@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useLikes } from '@/features/likes/LikesProvider';
@@ -15,11 +16,15 @@ export function LikeButton({ person }: { person: MiniProfile }) {
 
   if (matched) {
     return (
-      <View style={[styles.button, styles.matched]}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push({ pathname: '/chat/[id]', params: { id: person.id, name: person.nickname } })}
+        style={({ pressed }) => [styles.button, styles.matched, pressed && styles.pressed]}
+      >
         <AppText variant="heading" tone="inverse" style={styles.label}>
-          ☕ 매칭됐어요
+          ☕ 매칭됐어요 · 대화하기
         </AppText>
-      </View>
+      </Pressable>
     );
   }
 

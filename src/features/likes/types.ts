@@ -12,4 +12,9 @@ export type MiniProfile = {
 };
 
 export type Liker = MiniProfile & { liked_at: string };
-export type Match = MiniProfile & { matched_at: string };
+export type Match = MiniProfile & {
+  matched_at: string;
+  last_message?: string | null;
+  last_message_at?: string | null;
+  last_message_mine?: boolean | null;
+};
